@@ -18,8 +18,72 @@ type Resource = {
 	filters: string[];
 };
 
-// Taken from the ItsPerfect Platform API v3 OpenAPI file (list endpoints, GET).
+// Generated from the ItsPerfect Platform API v3 OpenAPI file (Stoplight branch 2023-12):
+// every top-level list endpoint (GET). Regenerate when the API changes.
 export const resources: Resource[] = [
+	{
+		name: 'Agent',
+		value: 'agent',
+		path: '/agents',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Barcode',
+		value: 'barcode',
+		path: '/barcodes',
+		includes: [],
+		filters: [],
+	},
+	{
+		name: 'Box',
+		value: 'box',
+		path: '/boxes',
+		includes: ['lines'],
+		filters: [
+			'active',
+			'delivery_note_id',
+			'purchase_order_id',
+			'receipt_note_id',
+			'sales_order_id',
+			'tranist_order_id',
+		],
+	},
+	{
+		name: 'Brand',
+		value: 'brand',
+		path: '/brands',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Collection',
+		value: 'collection',
+		path: '/collections',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Color',
+		value: 'color',
+		path: '/colors',
+		includes: [],
+		filters: ['color_number'],
+	},
+	{
+		name: 'Country',
+		value: 'country',
+		path: '/countries',
+		includes: [],
+		filters: ['iso2', 'iso3'],
+	},
+	{
+		name: 'Currency',
+		value: 'currency',
+		path: '/currencies',
+		includes: [],
+		filters: ['currency', 'iso'],
+	},
 	{
 		name: 'Customer',
 		value: 'customer',
@@ -38,12 +102,84 @@ export const resources: Resource[] = [
 		],
 	},
 	{
+		name: 'Customer Group',
+		value: 'customerGroup',
+		path: '/customer_groups',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Customer Price Group',
+		value: 'customerPriceGroup',
+		path: '/customers_price_groups',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Customer Status',
+		value: 'customerStatus',
+		path: '/customer_statuses',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Demand Order',
+		value: 'demandOrder',
+		path: '/demand_orders',
+		changedField: 'last_update_timestamp',
+		includes: ['lines'],
+		filters: ['status', 'type'],
+	},
+	{
+		name: 'Fit',
+		value: 'fit',
+		path: '/fits',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Gift Card',
+		value: 'giftCard',
+		path: '/giftcards',
+		changedField: 'last_update_timestamp',
+		includes: [],
+		filters: ['code', 'status', 'type'],
+	},
+	{
 		name: 'Item',
 		value: 'item',
 		path: '/items',
 		changedField: 'last_update_timestamp',
 		includes: ['barcodes', 'colors', 'pim', 'prices', 'store_views', 'unit_costs', 'webshops'],
 		filters: ['item_number', 'season', 'status', 'type'],
+	},
+	{
+		name: 'Item Group',
+		value: 'itemGroup',
+		path: '/item_groups',
+		includes: ['sub_item_groups'],
+		filters: ['active'],
+	},
+	{
+		name: 'Item Price Group',
+		value: 'itemPriceGroup',
+		path: '/items_price_groups',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Journal',
+		value: 'journal',
+		path: '/journals',
+		includes: ['lines'],
+		filters: ['date', 'financial_connector_status', 'insert_timestamp', 'journal', 'subsidiary_id'],
+	},
+	{
+		name: 'Payment Method',
+		value: 'paymentMethod',
+		path: '/payment_methods',
+		includes: [],
+		filters: ['active'],
 	},
 	{
 		name: 'Pick',
@@ -91,6 +227,20 @@ export const resources: Resource[] = [
 		],
 	},
 	{
+		name: 'Quality',
+		value: 'quality',
+		path: '/qualities',
+		includes: ['composition'],
+		filters: ['active'],
+	},
+	{
+		name: 'Reason',
+		value: 'reason',
+		path: '/reasons',
+		includes: [],
+		filters: ['active'],
+	},
+	{
 		name: 'Sales Invoice',
 		value: 'salesInvoice',
 		path: '/sales_invoices',
@@ -115,6 +265,34 @@ export const resources: Resource[] = [
 		filters: ['customer_id', 'date', 'status'],
 	},
 	{
+		name: 'Sales Return Pre-Announcement',
+		value: 'salesReturnPreAnnouncement',
+		path: '/sales_return_pre_announcements',
+		includes: ['lines'],
+		filters: [],
+	},
+	{
+		name: 'Season',
+		value: 'season',
+		path: '/seasons',
+		includes: [],
+		filters: ['active', 'type', 'year'],
+	},
+	{
+		name: 'Size Group',
+		value: 'sizeGroup',
+		path: '/size_groups',
+		includes: ['sizes'],
+		filters: ['active'],
+	},
+	{
+		name: 'Statistics Group',
+		value: 'statisticsGroup',
+		path: '/statistics_groups',
+		includes: [],
+		filters: ['active', 'type'],
+	},
+	{
 		name: 'Stock',
 		value: 'stock',
 		path: '/stock',
@@ -122,11 +300,115 @@ export const resources: Resource[] = [
 		includes: [],
 		filters: ['available_stock', 'barcode', 'economical_stock', 'physical_stock', 'warehouse_id'],
 	},
-	{ name: 'Warehouse', value: 'warehouse', path: '/warehouses', includes: [], filters: ['active'] },
+	{
+		name: 'Store',
+		value: 'store',
+		path: '/stores',
+		includes: [],
+		filters: ['active', 'type'],
+	},
+	{
+		name: 'Subsidiary',
+		value: 'subsidiary',
+		path: '/subsidiaries',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Target Group',
+		value: 'targetGroup',
+		path: '/target_groups',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Theme',
+		value: 'theme',
+		path: '/themes',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Transfer Order',
+		value: 'transferOrder',
+		path: '/transit_orders',
+		changedField: 'last_update_timestamp',
+		includes: ['lines'],
+		filters: ['status'],
+	},
+	{
+		name: 'Unit Cost',
+		value: 'unitCost',
+		path: '/unit_costs',
+		includes: [],
+		filters: [],
+	},
+	{
+		name: 'VMI Order',
+		value: 'vmiOrder',
+		path: '/vmi_orders',
+		includes: [],
+		filters: ['address_id', 'consignment', 'customer_id', 'date', 'insert_timestamp'],
+	},
+	{
+		name: 'VMI Stock',
+		value: 'vmiStock',
+		path: '/vmi_stock',
+		changedField: 'last_update_timestamp',
+		includes: [],
+		filters: ['address_id', 'consignment', 'customer_id', 'stock'],
+	},
+	{
+		name: 'Vendor',
+		value: 'vendor',
+		path: '/vendors',
+		includes: [],
+		filters: ['active', 'type'],
+	},
+	{
+		name: 'Warehouse',
+		value: 'warehouse',
+		path: '/warehouses',
+		includes: [],
+		filters: ['active'],
+	},
+	{
+		name: 'Webshop',
+		value: 'webshop',
+		path: '/webshops',
+		includes: [],
+		filters: ['active', 'type'],
+	},
+	{
+		name: 'Webshop Refund',
+		value: 'webshopRefund',
+		path: '/webshop_refunds',
+		includes: ['lines'],
+		filters: ['status', 'webshop_id'],
+	},
+	{
+		name: 'Webshop Shopping Bag',
+		value: 'webshopShoppingBag',
+		path: '/webshop_shoppingbag',
+		includes: ['lines'],
+		filters: [
+			'agent_user_account',
+			'customer',
+			'customer_user_account',
+			'date',
+			'last_login_date',
+			'order_quotation',
+			'season',
+			'webshop',
+		],
+	},
 ];
 
 const asOptions = (values: string[]): INodePropertyOptions[] =>
 	values.map((v) => ({ name: v, value: v }));
+
+// "VMI Order" -> "VMI order": lower-cases words but keeps acronyms.
+const sentenceCase = (name: string) => name.replace(/\b[A-Z][a-z]+/g, (w) => w.toLowerCase());
 
 async function sendFilters(
 	this: IExecuteSingleFunctions,
@@ -233,38 +515,8 @@ function getManyProperties(r: Resource): INodeProperties[] {
 			description: 'Max number of results to return',
 			routing: { output: { maxResults: '={{$value}}' } },
 		},
-		{
-			displayName: 'Filters',
-			name: 'filters',
-			type: 'fixedCollection',
-			typeOptions: { multipleValues: true },
-			displayOptions: show,
-			default: {},
-			placeholder: 'Add Filter',
-			description: 'Return only records where the field equals the value',
-			routing: { send: { preSend: [sendFilters] } },
-			options: [
-				{
-					displayName: 'Filter',
-					name: 'filter',
-					values: [
-						{
-							displayName: 'Field',
-							name: 'field',
-							type: 'options',
-							options: asOptions(r.filters),
-							default: '',
-						},
-						{
-							displayName: 'Value',
-							name: 'value',
-							type: 'string',
-							default: '',
-						},
-					],
-				},
-			],
-		},
+		// Three endpoints document no filters; an empty field picker would only confuse.
+		...(r.filters.length ? [filtersProperty(r, show)] : []),
 		{
 			displayName: 'Options',
 			name: 'options',
@@ -275,6 +527,41 @@ function getManyProperties(r: Resource): INodeProperties[] {
 			options,
 		},
 	];
+}
+
+function filtersProperty(r: Resource, show: INodeProperties['displayOptions']): INodeProperties {
+	return {
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'fixedCollection',
+		typeOptions: { multipleValues: true },
+		displayOptions: show,
+		default: {},
+		placeholder: 'Add Filter',
+		description: 'Return only records where the field equals the value',
+		routing: { send: { preSend: [sendFilters] } },
+		options: [
+			{
+				displayName: 'Filter',
+				name: 'filter',
+				values: [
+					{
+						displayName: 'Field',
+						name: 'field',
+						type: 'options',
+						options: asOptions(r.filters),
+						default: '',
+					},
+					{
+						displayName: 'Value',
+						name: 'value',
+						type: 'string',
+						default: '',
+					},
+				],
+			},
+		],
+	};
 }
 
 export const resourceProperties: INodeProperties[] = [
@@ -297,8 +584,8 @@ export const resourceProperties: INodeProperties[] = [
 				{
 					name: 'Get Many',
 					value: 'getAll',
-					action: `Get many ${r.name.toLowerCase()} records`,
-					description: `Get many ${r.name.toLowerCase()} records`,
+					action: `Get many ${sentenceCase(r.name)} records`,
+					description: `Get many ${sentenceCase(r.name)} records`,
 					routing: { request: { method: 'GET', url: r.path } },
 				},
 			],
